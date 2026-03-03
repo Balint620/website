@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VapeStop – Segítség a leszokáshoz</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #111827;
+        --muted: #94a3b8;
+        --text: #e2e8f0;
+        --accent: #22c55e;
+        --accent-2: #38bdf8;
+        --danger: #f97316;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 50%);
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .hero,
+      .card {
+        background: rgba(17, 24, 39, 0.9);
+        border: 1px solid #1f2937;
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 18px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      .stat {
+        background: #0b1220;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #1f2937;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      input,
+      textarea,
+      button {
+        font: inherit;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        background: #0b1220;
+        color: var(--text);
+        padding: 10px;
+        margin-top: 6px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 14px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #052e16;
+      }
+
+      .btn-secondary {
+        background: var(--accent-2);
+        color: #082f49;
+      }
+
+      .btn-danger {
+        background: var(--danger);
+        color: #431407;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        margin-top: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>VapeStop</h1>
+        <p class="muted">
+          Egyszerű alkalmazás, ami segít nyomon követni a vape-ről való leszokást.
+        </p>
+        <p id="statusText"></p>
+        <div class="row">
+          <button class="btn-primary" id="startBtn">Leszokás indítása most</button>
+          <button class="btn-danger" id="resetBtn">Újrakezdés</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Haladásod</h2>
+        <div class="grid">
+          <div class="stat">
+            <h3>Eltelt idő</h3>
+            <p id="elapsed">–</p>
+          </div>
+          <div class="stat">
+            <h3>Megspórolt pénz</h3>
+            <p id="saved">–</p>
+          </div>
+          <div class="stat">
+            <h3>Elkerült slukkok</h3>
+            <p id="puffs">–</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Beállítások</h2>
+        <label>
+          Napi vape költség (Ft)
+          <input id="dailyCost" type="number" min="0" value="2500" />
+        </label>
+        <label>
+          Napi slukk becslés
+          <input id="dailyPuffs" type="number" min="0" value="220" />
+        </label>
+        <div class="row" style="margin-top: 12px">
+          <button class="btn-secondary" id="saveSettingsBtn">Beállítás mentése</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Craving napló</h2>
+        <p class="muted">Ha rád tör a vágy, írd le, mit érzel – ez segít felismerni a mintákat.</p>
+        <label>
+          Rövid jegyzet
+          <textarea id="cravingNote" rows="3" placeholder="Pl. kávé után erős vágy, inkább 5 perc séta lett belőle"></textarea>
+        </label>
+        <div class="row" style="margin-top: 12px">
+          <button class="btn-secondary" id="addNoteBtn">Jegyzet hozzáadása</button>
+        </div>
+        <ul id="notesList"></ul>
+      </section>
+
+      <p class="footer">Tipp: igyál vizet, lélegezz mélyen 1 percig, és várj 10 percet mielőtt döntenél.</p>
+    </main>
+
+    <script>
+      const state = {
+        startedAt: null,
+        dailyCost: 2500,
+        dailyPuffs: 220,
+        notes: []
+      };
+
+      const els = {
+        statusText: document.getElementById("statusText"),
+        elapsed: document.getElementById("elapsed"),
+        saved: document.getElementById("saved"),
+        puffs: document.getElementById("puffs"),
+        dailyCost: document.getElementById("dailyCost"),
+        dailyPuffs: document.getElementById("dailyPuffs"),
+        notesList: document.getElementById("notesList"),
+        cravingNote: document.getElementById("cravingNote")
+      };
+
+      function load() {
+        const raw = localStorage.getItem("vapestop-state");
+        if (!raw) return;
+        try {
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed);
+        } catch (e) {
+          console.warn("Sérült mentés, alaphelyzet használata.");
+        }
+      }
+
+      function persist() {
+        localStorage.setItem("vapestop-state", JSON.stringify(state));
+      }
+
+      function fmtMoney(value) {
+        return new Intl.NumberFormat("hu-HU").format(Math.floor(value)) + " Ft";
+      }
+
+      function fmtDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        return `${days} nap ${hours} óra ${mins} perc`;
+      }
+
+      function renderNotes() {
+        els.notesList.innerHTML = "";
+        if (!state.notes.length) {
+          const li = document.createElement("li");
+          li.textContent = "Még nincs bejegyzés.";
+          els.notesList.appendChild(li);
+          return;
+        }
+
+        state.notes
+          .slice()
+          .reverse()
+          .forEach((note) => {
+            const li = document.createElement("li");
+            li.textContent = `[${new Date(note.at).toLocaleString("hu-HU")}] ${note.text}`;
+            els.notesList.appendChild(li);
+          });
+      }
+
+      function renderProgress() {
+        els.dailyCost.value = state.dailyCost;
+        els.dailyPuffs.value = state.dailyPuffs;
+
+        if (!state.startedAt) {
+          els.statusText.textContent = "Még nem indítottad el a leszokást.";
+          els.elapsed.textContent = "0 nap";
+          els.saved.textContent = "0 Ft";
+          els.puffs.textContent = "0";
+          renderNotes();
+          return;
+        }
+
+        const elapsedMs = Date.now() - state.startedAt;
+        const elapsedDays = elapsedMs / (1000 * 60 * 60 * 24);
+        const savedMoney = elapsedDays * state.dailyCost;
+        const avoidedPuffs = elapsedDays * state.dailyPuffs;
+
+        els.statusText.textContent = `Szuper! A leszokás kezdete: ${new Date(state.startedAt).toLocaleString("hu-HU")}`;
+        els.elapsed.textContent = fmtDuration(elapsedMs);
+        els.saved.textContent = fmtMoney(savedMoney);
+        els.puffs.textContent = new Intl.NumberFormat("hu-HU").format(Math.floor(avoidedPuffs));
+        renderNotes();
+      }
+
+      document.getElementById("startBtn").addEventListener("click", () => {
+        if (!state.startedAt) {
+          state.startedAt = Date.now();
+          persist();
+        }
+        renderProgress();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state.startedAt = null;
+        state.notes = [];
+        persist();
+        renderProgress();
+      });
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        state.dailyCost = Math.max(0, Number(els.dailyCost.value) || 0);
+        state.dailyPuffs = Math.max(0, Number(els.dailyPuffs.value) || 0);
+        persist();
+        renderProgress();
+      });
+
+      document.getElementById("addNoteBtn").addEventListener("click", () => {
+        const text = els.cravingNote.value.trim();
+        if (!text) return;
+        state.notes.push({ text, at: Date.now() });
+        els.cravingNote.value = "";
+        persist();
+        renderProgress();
+      });
+
+      load();
+      renderProgress();
+      setInterval(renderProgress, 60000);
+    </script>
+  </body>
+</html>

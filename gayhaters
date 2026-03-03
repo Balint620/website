@@ -1,221 +1,315 @@
 <!DOCTYPE html>
-<html>
+<html lang="hu">
   <head>
-    <title>GayHaters</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VapeStop – Segítség a leszokáshoz</title>
     <style>
-    .w3-sidebar a {font-family: "Roboto", sans-serif}
-    body,h1,h2,h3,h4,h5,h6,.w3-wide {font-family: "Montserrat", sans-serif;}
+      :root {
+        --bg: #0f172a;
+        --card: #111827;
+        --muted: #94a3b8;
+        --text: #e2e8f0;
+        --accent: #22c55e;
+        --accent-2: #38bdf8;
+        --danger: #f97316;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 50%);
+        color: var(--text);
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .hero,
+      .card {
+        background: rgba(17, 24, 39, 0.9);
+        border: 1px solid #1f2937;
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 18px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      .stat {
+        background: #0b1220;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #1f2937;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      input,
+      textarea,
+      button {
+        font: inherit;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        background: #0b1220;
+        color: var(--text);
+        padding: 10px;
+        margin-top: 6px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 14px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #052e16;
+      }
+
+      .btn-secondary {
+        background: var(--accent-2);
+        color: #082f49;
+      }
+
+      .btn-danger {
+        background: var(--danger);
+        color: #431407;
+      }
+
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        margin-top: 24px;
+      }
     </style>
   </head>
-<body class="w3-content" style="max-width:1200px">
+  <body>
+    <main class="container">
+      <section class="hero">
+        <h1>VapeStop</h1>
+        <p class="muted">
+          Egyszerű alkalmazás, ami segít nyomon követni a vape-ről való leszokást.
+        </p>
+        <p id="statusText"></p>
+        <div class="row">
+          <button class="btn-primary" id="startBtn">Leszokás indítása most</button>
+          <button class="btn-danger" id="resetBtn">Újrakezdés</button>
+        </div>
+      </section>
 
-<!-- Sidebar/menu -->
-<nav class="w3-sidebar w3-bar-block w3-white w3-collapse w3-top" style="z-index:3;width:250px" id="mySidebar">
-  <div class="w3-container w3-display-container w3-padding-16">
-    <i onclick="w3_close()" class="fa fa-remove w3-hide-large w3-button w3-display-topright"></i>
-    <h3 class="w3-wide"><img src="kepek/fekete hugyozás.jpg" alt=""><b>GayHaters</b></h3>
-  </div>
-  <div class="w3-padding-64 w3-large w3-text-grey" style="font-weight:bold">
-    <a href="#" class="w3-bar-item w3-button">Pólók</a>
-    </a>
-    <div id="demoAcc" class="w3-bar-block w3-hide w3-padding-large w3-medium">
-  </div>
-  <a href="#footer" class="w3-bar-item w3-button w3-padding">Contact</a> 
-  <a href="javascript:void(0)" class="w3-bar-item w3-button w3-padding" onclick="document.getElementById('newsletter').style.display='block'">Newsletter</a> 
-</nav>
-
-<!-- Top menu on small screens -->
-<header class="w3-bar w3-top w3-hide-large w3-black w3-xlarge">
-  <div class="w3-bar-item w3-padding-24 w3-wide">LOGO</div>
-  <a href="javascript:void(0)" class="w3-bar-item w3-button w3-padding-24 w3-right" onclick="w3_open()"><i class="fa fa-bars"></i></a>
-</header>
-
-<!-- Overlay effect when opening sidebar on small screens -->
-<div class="w3-overlay w3-hide-large" onclick="w3_close()" style="cursor:pointer" title="close side menu" id="myOverlay"></div>
-
-<!-- !PAGE CONTENT! -->
-<div class="w3-main" style="margin-left:250px">
-
-  <!-- Push down content on small screens -->
-  <div class="w3-hide-large" style="margin-top:83px"></div>
-  
-  <!-- Top header -->
-  <header class="w3-container w3-xlarge">
-    <p class="w3-left">Jeans</p>
-    <p class="w3-right">
-      <i class="fa fa-shopping-cart w3-margin-right"></i>
-      <i class="fa fa-search"></i>
-    </p>
-  </header>
-
-  <!-- Image header -->
-  <div class="w3-display-container w3-container">
-    <img src="https://www.w3schools.com/w3images/jeans.jpg" alt="Jeans" style="width:100%">
-    <div class="w3-display-topleft w3-text-white" style="padding:24px 48px">
-      <h1 class="w3-jumbo w3-hide-small">New arrivals</h1>
-      <h1 class="w3-hide-large w3-hide-medium">New arrivals</h1>
-      <h1 class="w3-hide-small">COLLECTION 2016</h1>
-      <p><a href="#jeans" class="w3-button w3-black w3-padding-large w3-large">SHOP NOW</a></p>
-    </div>
-  </div>
-
-  <div class="w3-container w3-text-grey" id="jeans">
-    <p>3 items</p>
-  </div>
-
-  <!-- Product grid -->
-  <div class="w3-row w3-grayscale">
-    <div class="w3-col l3 s6">
-      <div class="w3-container">
-        <img src="nagy_minta.png" style="width:100%">
-        <p>Fekete Póló<br><b>5.000ft</b></p>
-      </div>
-      <div class="w3-container">
-        <img src="BUZI_HUGYOZAS.png" style="width:100%">
-        <p>Büszkén homofób fekete<br><b>6.000ft</b></p>
-      </div>
-    </div>
-
-    <div class="w3-col l3 s6">
-      <div class="w3-container">
-        <div class="w3-display-container">
-          <img src="" style="width:100%">
-          <span class="w3-tag w3-display-topleft">New</span>
-          <div class="w3-display-middle w3-display-hover">
-            <button class="w3-button w3-black">Buy now <i class="fa fa-shopping-cart"></i></button>
+      <section class="card">
+        <h2>Haladásod</h2>
+        <div class="grid">
+          <div class="stat">
+            <h3>Eltelt idő</h3>
+            <p id="elapsed">–</p>
+          </div>
+          <div class="stat">
+            <h3>Megspórolt pénz</h3>
+            <p id="saved">–</p>
+          </div>
+          <div class="stat">
+            <h3>Elkerült slukkok</h3>
+            <p id="puffs">–</p>
           </div>
         </div>
-        <p><br><b></b></p>
-      </div>
-      <div class="w3-container">
-        <img src="polo_bszknhmfb.png" style="width:100%">
-        <p>Putyinkaka<br><b>felbecsülhetetlen ft</b></p>
-      </div>
-    </div>
+      </section>
 
-    <div class="w3-col l3 s6">
-      <div class="w3-container">
-        <img src="" style="width:100%">
-        <p><br><b></b></p>
-      </div>
-      <div class="w3-container">
-        <div class="w3-display-container">
-          <img src="" style="width:100%">
-          <span class="w3-tag w3-display-topleft">Sale</span>
-          <div class="w3-display-middle w3-display-hover">
-            <button class="w3-button w3-black">Buy now <i class="fa fa-shopping-cart"></i></button>
-          </div>
+      <section class="card">
+        <h2>Beállítások</h2>
+        <label>
+          Napi vape költség (Ft)
+          <input id="dailyCost" type="number" min="0" value="2500" />
+        </label>
+        <label>
+          Napi slukk becslés
+          <input id="dailyPuffs" type="number" min="0" value="220" />
+        </label>
+        <div class="row" style="margin-top: 12px">
+          <button class="btn-secondary" id="saveSettingsBtn">Beállítás mentése</button>
         </div>
-        <p><br><b class="w3-text-red"></b></p>
-      </div>
-    </div>
+      </section>
 
-    <div class="w3-col l3 s6">
-      <div class="w3-container">
-        <img src="" style="width:100%">
-        <p><br><b></b></p>
-      </div>
-      <div class="w3-container">
-        <img src="" style="width:100%">
-        <p><br><b></b></p>
-      </div>
-    </div>
-  </div>
-  
-  <!-- Footer -->
-  <footer class="w3-padding-64 w3-light-grey w3-small w3-center" id="footer">
-    <div class="w3-row-padding">
-      <div class="w3-col s4">
-        <h4>Contact</h4>
-        <p>Questions? Go ahead.</p>
-        <form action="/action_page.php" target="_blank">
-          <p><input class="w3-input w3-border" type="text" placeholder="Name" name="Name" required></p>
-          <p><input class="w3-input w3-border" type="text" placeholder="Email" name="Email" required></p>
-          <p><input class="w3-input w3-border" type="text" placeholder="Subject" name="Subject" required></p>
-          <p><input class="w3-input w3-border" type="text" placeholder="Message" name="Message" required></p>
-          <button type="submit" class="w3-button w3-block w3-black">Send</button>
-        </form>
-      </div>
+      <section class="card">
+        <h2>Craving napló</h2>
+        <p class="muted">Ha rád tör a vágy, írd le, mit érzel – ez segít felismerni a mintákat.</p>
+        <label>
+          Rövid jegyzet
+          <textarea id="cravingNote" rows="3" placeholder="Pl. kávé után erős vágy, inkább 5 perc séta lett belőle"></textarea>
+        </label>
+        <div class="row" style="margin-top: 12px">
+          <button class="btn-secondary" id="addNoteBtn">Jegyzet hozzáadása</button>
+        </div>
+        <ul id="notesList"></ul>
+      </section>
 
-      <div class="w3-col s4">
-        <h4>About</h4>
-        <p><a href="#">About us</a></p>
-        <p><a href="#">We're hiring</a></p>
-        <p><a href="#">Support</a></p>
-        <p><a href="#">Find store</a></p>
-        <p><a href="#">Shipment</a></p>
-        <p><a href="#">Payment</a></p>
-        <p><a href="#">Gift card</a></p>
-        <p><a href="#">Return</a></p>
-        <p><a href="#">Help</a></p>
-      </div>
+      <p class="footer">Tipp: igyál vizet, lélegezz mélyen 1 percig, és várj 10 percet mielőtt döntenél.</p>
+    </main>
 
-      <div class="w3-col s4 w3-justify">
-        <h4>Store</h4>
-        <p><i class="fa fa-fw fa-map-marker"></i> Company Name</p>
-        <p><i class="fa fa-fw fa-phone"></i> 0044123123</p>
-        <p><i class="fa fa-fw fa-envelope"></i> ex@mail.com</p>
-        <h4>We accept</h4>
-        <p><i class="fa fa-fw fa-cc-amex"></i> Amex</p>
-        <p><i class="fa fa-fw fa-credit-card"></i> Credit Card</p>
-        <br>
-        <i class="fa fa-facebook-official w3-hover-opacity w3-large"></i>
-        <i class="fa fa-instagram w3-hover-opacity w3-large"></i>
-        <i class="fa fa-snapchat w3-hover-opacity w3-large"></i>
-        <i class="fa fa-pinterest-p w3-hover-opacity w3-large"></i>
-        <i class="fa fa-twitter w3-hover-opacity w3-large"></i>
-        <i class="fa fa-linkedin w3-hover-opacity w3-large"></i>
-      </div>
-    </div>
-  </footer>
+    <script>
+      const state = {
+        startedAt: null,
+        dailyCost: 2500,
+        dailyPuffs: 220,
+        notes: []
+      };
 
-  <!-- End page content -->
-</div>
+      const els = {
+        statusText: document.getElementById("statusText"),
+        elapsed: document.getElementById("elapsed"),
+        saved: document.getElementById("saved"),
+        puffs: document.getElementById("puffs"),
+        dailyCost: document.getElementById("dailyCost"),
+        dailyPuffs: document.getElementById("dailyPuffs"),
+        notesList: document.getElementById("notesList"),
+        cravingNote: document.getElementById("cravingNote")
+      };
 
-<!-- Newsletter Modal -->
-<div id="newsletter" class="w3-modal">
-  <div class="w3-modal-content w3-animate-zoom" style="padding:32px">
-    <div class="w3-container w3-white w3-center">
-      <i onclick="document.getElementById('newsletter').style.display='none'" class="fa fa-remove w3-right w3-button w3-transparent w3-xxlarge"></i>
-      <h2 class="w3-wide">NEWSLETTER</h2>
-      <p>Join our mailing list to receive updates on new arrivals and special offers.</p>
-      <p><input class="w3-input w3-border" type="text" placeholder="Enter e-mail"></p>
-    </div>
-  </div>
-</div>
+      function load() {
+        const raw = localStorage.getItem("vapestop-state");
+        if (!raw) return;
+        try {
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed);
+        } catch (e) {
+          console.warn("Sérült mentés, alaphelyzet használata.");
+        }
+      }
 
-<script>
-// Accordion 
-function myAccFunc() {
-  var x = document.getElementById("demoAcc");
-  if (x.className.indexOf("w3-show") == -1) {
-    x.className += " w3-show";
-  } else {
-    x.className = x.className.replace(" w3-show", "");
-  }
-}
+      function persist() {
+        localStorage.setItem("vapestop-state", JSON.stringify(state));
+      }
 
-// Click on the "Jeans" link on page load to open the accordion for demo purposes
-document.getElementById("myBtn").click();
+      function fmtMoney(value) {
+        return new Intl.NumberFormat("hu-HU").format(Math.floor(value)) + " Ft";
+      }
 
+      function fmtDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        return `${days} nap ${hours} óra ${mins} perc`;
+      }
 
-// Open and close sidebar
-function w3_open() {
-  document.getElementById("mySidebar").style.display = "block";
-  document.getElementById("myOverlay").style.display = "block";
-}
- 
-function w3_close() {
-  document.getElementById("mySidebar").style.display = "none";
-  document.getElementById("myOverlay").style.display = "none";
-}
-</script>
+      function renderNotes() {
+        els.notesList.innerHTML = "";
+        if (!state.notes.length) {
+          const li = document.createElement("li");
+          li.textContent = "Még nincs bejegyzés.";
+          els.notesList.appendChild(li);
+          return;
+        }
 
-</body>
+        state.notes
+          .slice()
+          .reverse()
+          .forEach((note) => {
+            const li = document.createElement("li");
+            li.textContent = `[${new Date(note.at).toLocaleString("hu-HU")}] ${note.text}`;
+            els.notesList.appendChild(li);
+          });
+      }
+
+      function renderProgress() {
+        els.dailyCost.value = state.dailyCost;
+        els.dailyPuffs.value = state.dailyPuffs;
+
+        if (!state.startedAt) {
+          els.statusText.textContent = "Még nem indítottad el a leszokást.";
+          els.elapsed.textContent = "0 nap";
+          els.saved.textContent = "0 Ft";
+          els.puffs.textContent = "0";
+          renderNotes();
+          return;
+        }
+
+        const elapsedMs = Date.now() - state.startedAt;
+        const elapsedDays = elapsedMs / (1000 * 60 * 60 * 24);
+        const savedMoney = elapsedDays * state.dailyCost;
+        const avoidedPuffs = elapsedDays * state.dailyPuffs;
+
+        els.statusText.textContent = `Szuper! A leszokás kezdete: ${new Date(state.startedAt).toLocaleString("hu-HU")}`;
+        els.elapsed.textContent = fmtDuration(elapsedMs);
+        els.saved.textContent = fmtMoney(savedMoney);
+        els.puffs.textContent = new Intl.NumberFormat("hu-HU").format(Math.floor(avoidedPuffs));
+        renderNotes();
+      }
+
+      document.getElementById("startBtn").addEventListener("click", () => {
+        if (!state.startedAt) {
+          state.startedAt = Date.now();
+          persist();
+        }
+        renderProgress();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state.startedAt = null;
+        state.notes = [];
+        persist();
+        renderProgress();
+      });
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        state.dailyCost = Math.max(0, Number(els.dailyCost.value) || 0);
+        state.dailyPuffs = Math.max(0, Number(els.dailyPuffs.value) || 0);
+        persist();
+        renderProgress();
+      });
+
+      document.getElementById("addNoteBtn").addEventListener("click", () => {
+        const text = els.cravingNote.value.trim();
+        if (!text) return;
+        state.notes.push({ text, at: Date.now() });
+        els.cravingNote.value = "";
+        persist();
+        renderProgress();
+      });
+
+      load();
+      renderProgress();
+      setInterval(renderProgress, 60000);
+    </script>
+  </body>
 </html>
